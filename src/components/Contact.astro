@@ -1,0 +1,210 @@
+---
+import { siteConfig } from '../config';
+const waMensagem = encodeURIComponent(siteConfig.whatsappMensagem);
+---
+
+<section id="contato" class="py-16 sm:py-20 lg:py-28 bg-white" aria-labelledby="contato-titulo">
+  <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+    <!-- Cabeçalho -->
+    <div class="max-w-2xl mb-10 sm:mb-14">
+      <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Entre em contato</p>
+      <h2
+        id="contato-titulo"
+        class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-4"
+      >
+        Agende sua consulta
+      </h2>
+      <p class="hidden sm:block text-muted text-lg leading-relaxed">
+        Preencha o formulário ou entre em contato pelo WhatsApp. Respondemos em até 2 horas em dias úteis.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-16">
+
+      <!-- Formulário -->
+      <div>
+        <form
+          name="contato"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="space-y-4 sm:space-y-5"
+          novalidate
+          id="contact-form"
+        >
+          <div hidden>
+            <label>Não preencha: <input name="bot-field" /></label>
+          </div>
+          <input type="hidden" name="form-name" value="contato" />
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nome" class="block text-text text-sm font-medium mb-2">Nome *</label>
+              <input
+                type="text" id="nome" name="nome" required autocomplete="name"
+                placeholder="Seu nome"
+                class="w-full bg-bg border border-line rounded-xl px-4 py-3 text-text text-sm placeholder:text-muted focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/10 transition-colors duration-200"
+              />
+            </div>
+            <div>
+              <label for="telefone" class="block text-text text-sm font-medium mb-2">Telefone *</label>
+              <input
+                type="tel" id="telefone" name="telefone" required autocomplete="tel"
+                placeholder="(11) 99999-9999"
+                class="w-full bg-bg border border-line rounded-xl px-4 py-3 text-text text-sm placeholder:text-muted focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/10 transition-colors duration-200"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="block text-text text-sm font-medium mb-2">E-mail</label>
+            <input
+              type="email" id="email" name="email" autocomplete="email"
+              placeholder="seu@email.com"
+              class="w-full bg-bg border border-line rounded-xl px-4 py-3 text-text text-sm placeholder:text-muted focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/10 transition-colors duration-200"
+            />
+          </div>
+
+          <div>
+            <label for="tratamento" class="block text-text text-sm font-medium mb-2">Tratamento de interesse *</label>
+            <select
+              id="tratamento" name="tratamento" required
+              class="w-full bg-bg border border-line rounded-xl px-4 py-3 text-text text-sm focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/10 transition-colors duration-200 appearance-none"
+            >
+              <option value="" disabled selected>Selecione o tratamento</option>
+              {siteConfig.servicos.map((s) => (
+                <option value={s.titulo}>{s.titulo}</option>
+              ))}
+              <option value="Outro">Outro / Primeira consulta</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="convenio" class="block text-text text-sm font-medium mb-2">Convênio</label>
+            <select
+              id="convenio" name="convenio"
+              class="w-full bg-bg border border-line rounded-xl px-4 py-3 text-text text-sm focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/10 transition-colors duration-200 appearance-none"
+            >
+              <option value="" selected>Particular</option>
+              {siteConfig.convenios.map((c) => (
+                <option value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label for="mensagem" class="block text-text text-sm font-medium mb-2">Observações</label>
+            <textarea
+              id="mensagem" name="mensagem" rows="3"
+              placeholder="Conte brevemente sobre sua pele ou dúvida."
+              class="w-full bg-bg border border-line rounded-xl px-4 py-3 text-text text-sm placeholder:text-muted focus:border-lilac focus:outline-none focus:ring-2 focus:ring-lilac/10 transition-colors duration-200 resize-none"
+            ></textarea>
+          </div>
+
+          <p class="text-muted text-xs">* Campos obrigatórios. Suas informações são tratadas com sigilo médico.</p>
+
+          <button
+            type="submit"
+            class="w-full bg-lilac hover:bg-lilac-dark text-white font-semibold py-4 rounded-full transition-colors duration-200 text-sm"
+          >
+            Solicitar agendamento
+          </button>
+        </form>
+
+        <div id="form-success" class="hidden mt-4 p-4 border border-lilac/30 bg-lilac-pale rounded-xl text-center" role="alert">
+          <p class="text-lilac font-semibold text-sm">Solicitação enviada com sucesso!</p>
+          <p class="text-muted text-xs mt-1">Nossa equipe entrará em contato em breve.</p>
+        </div>
+      </div>
+
+      <!-- Contato direto -->
+      <div class="flex flex-col gap-4 sm:gap-5">
+
+        <!-- WhatsApp -->
+        <a
+          href={`https://wa.me/${siteConfig.whatsapp}?text=${waMensagem}`}
+          target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-4 p-4 sm:p-5 bg-bg border border-line hover:border-lilac/40 rounded-2xl transition-all duration-300 group hover:shadow-sm"
+          aria-label="Agendar pelo WhatsApp"
+        >
+          <div class="w-12 h-12 bg-lilac-pale border border-lilac/20 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-lilac/10 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#8B6BA8" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.504 3.935 1.388 5.608L0 24l6.608-1.372A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.013-1.374l-.36-.214-3.724.773.793-3.618-.234-.372A9.818 9.818 0 1 1 12 21.818z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-text font-semibold text-sm mb-0.5 group-hover:text-lilac transition-colors">WhatsApp — Resposta Rápida</p>
+            <p class="text-muted text-xs truncate">{siteConfig.telefone}</p>
+          </div>
+        </a>
+
+        <!-- E-mail -->
+        <a
+          href={`mailto:${siteConfig.email}`}
+          class="flex items-center gap-4 p-4 sm:p-5 bg-bg border border-line hover:border-lilac/40 rounded-2xl transition-all duration-300 group hover:shadow-sm"
+        >
+          <div class="w-12 h-12 bg-bg border border-line rounded-xl flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-text font-semibold text-sm mb-0.5 group-hover:text-lilac transition-colors">E-mail</p>
+            <p class="text-muted text-xs truncate">{siteConfig.email}</p>
+          </div>
+        </a>
+
+        <!-- Endereço -->
+        <div class="flex items-start gap-4 p-4 sm:p-5 bg-bg border border-line rounded-2xl">
+          <div class="w-12 h-12 bg-bg border border-line rounded-xl flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-text font-semibold text-sm mb-1">{siteConfig.clinica}</p>
+            <p class="text-muted text-xs">{siteConfig.endereco}</p>
+            <p class="text-muted text-xs">{siteConfig.cidade} — CEP {siteConfig.cep}</p>
+          </div>
+        </div>
+
+        <!-- Convênios -->
+        <div class="p-4 sm:p-5 bg-lilac-pale border border-lilac/20 rounded-2xl">
+          <p class="text-lilac font-semibold text-sm mb-2">Convênios aceitos</p>
+          <div class="flex flex-wrap gap-2">
+            {siteConfig.convenios.map((c) => (
+              <span class="text-xs bg-white border border-lilac/20 text-text px-3 py-1 rounded-full">{c}</span>
+            ))}
+          </div>
+          <p class="text-muted text-xs mt-2">{siteConfig.disponibilidade} — Horário comercial</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const success = document.getElementById('form-success')!;
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data as any).toString(),
+        });
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+      } catch {
+        form.submit();
+      }
+    });
+  }
+</script>

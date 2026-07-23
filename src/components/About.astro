@@ -1,0 +1,115 @@
+---
+import { siteConfig } from '../config';
+
+const temFoto = siteConfig.foto && siteConfig.foto.trim() !== '';
+
+const formacoes = [
+  'Graduação em Medicina — Universidade Federal de São Paulo (UNIFESP)',
+  'Residência em Dermatologia — Hospital das Clínicas (HC-FMUSP)',
+  'Membro titular da Sociedade Brasileira de Dermatologia (SBD)',
+  'Certificação em Medicina Estética — SBED',
+];
+
+const competencias = [
+  'Dermatologia oncológica e mapeamento de lesões',
+  'Harmonização facial e medicina estética',
+  'Tricologia e saúde capilar',
+  'Dermatoses inflamatórias e autoimunes',
+  'Laser, luz pulsada e procedimentos energéticos',
+];
+---
+
+<section id="sobre" class="py-16 sm:py-20 lg:py-28 bg-white" aria-labelledby="sobre-titulo">
+  <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+
+      <!-- Foto com decoração -->
+      <div class="relative flex justify-center lg:justify-start">
+        <!-- Blob decorativo atrás -->
+        <div class="absolute inset-0 flex items-center justify-center lg:justify-start" aria-hidden="true">
+          <div class="w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] bg-lilac-pale blob"></div>
+        </div>
+
+        <div class="relative">
+          <div
+            class="relative aspect-[3/4] w-[200px] sm:w-[280px] bg-card rounded-[1.5rem] overflow-hidden border border-line"
+            aria-label={`Fotografia de ${siteConfig.nomeCompleto}`}
+          >
+            {temFoto ? (
+              <img
+                src={siteConfig.foto}
+                alt={`${siteConfig.nomeCompleto} — ${siteConfig.especialidade}`}
+                width="280"
+                height="373"
+                loading="lazy"
+                class="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+                <p class="text-xs text-lilac/50 text-center px-4">Foto profissional (3:4)</p>
+              </div>
+            )}
+          </div>
+
+          <!-- Badge CRM -->
+          <div class="absolute -bottom-4 -right-2 sm:-right-6 bg-white border border-line rounded-2xl px-4 py-3 shadow-lg text-center">
+            <p class="text-xs text-muted uppercase tracking-wider mb-0.5">Inscrita</p>
+            <p class="font-display text-sm font-bold text-text">{siteConfig.crm}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteúdo -->
+      <div>
+        <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Sobre a médica</p>
+
+        <h2
+          id="sobre-titulo"
+          class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-5"
+        >
+          {siteConfig.nomeCompleto}
+        </h2>
+
+        <p class="text-muted text-base leading-relaxed mb-4">
+          Com mais de <strong class="text-text">{siteConfig.anosExperiencia} anos de experiência</strong> em {siteConfig.subespecialidade}, a {siteConfig.nome} acredita que cada pele tem uma história única — e merece um cuidado à sua medida.
+        </p>
+        <p class="hidden sm:block text-muted text-base leading-relaxed mb-8">
+          Sua abordagem combina diagnóstico clínico rigoroso com escuta ativa e empatia, garantindo que cada paciente se sinta acolhida e segura durante todo o tratamento.
+        </p>
+
+        <!-- Formação -->
+        <div class="mb-6">
+          <h3 class="text-text font-semibold text-xs uppercase tracking-wider mb-4">Formação & Credenciais</h3>
+          <ul class="space-y-2.5">
+            {formacoes.map((f) => (
+              <li class="flex items-start gap-3 text-muted text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Áreas (oculto mobile) -->
+        <div class="hidden sm:block">
+          <h3 class="text-text font-semibold text-xs uppercase tracking-wider mb-4">Áreas de Atuação</h3>
+          <ul class="space-y-2.5">
+            {competencias.map((c) => (
+              <li class="flex items-start gap-3 text-muted text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9907A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

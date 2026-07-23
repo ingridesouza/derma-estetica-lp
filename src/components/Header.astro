@@ -1,0 +1,153 @@
+---
+import { siteConfig } from '../config';
+const waMensagem = encodeURIComponent(siteConfig.whatsappMensagem);
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+  aria-label="Cabeçalho principal"
+>
+  <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+
+      <!-- Logo -->
+      <a href="/" class="flex flex-col" aria-label={`${siteConfig.nomeCompleto} — página inicial`}>
+        <span id="header-name" class="font-display text-lg sm:text-xl font-semibold leading-tight transition-colors duration-300 text-bg">
+          {siteConfig.nome}
+        </span>
+        <span id="header-crm" class="text-[10px] tracking-widest uppercase transition-colors duration-300 text-bg/60">
+          {siteConfig.crm}
+        </span>
+      </a>
+
+      <!-- Nav desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium" aria-label="Navegação principal">
+        {[
+          ['Especialidades', '#especialidades'],
+          ['Sobre', '#sobre'],
+          ['Depoimentos', '#depoimentos'],
+          ['FAQ', '#faq'],
+        ].map(([label, href]) => (
+          <a
+            href={href}
+            class="nav-link transition-colors duration-300 hover:text-lilac text-bg/80"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA + Mobile menu -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contato"
+          class="hidden sm:inline-flex items-center gap-2 bg-lilac hover:bg-lilac-dark text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors duration-200"
+          aria-label="Agendar consulta"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Agendar consulta
+        </a>
+
+        <!-- Hamburger mobile -->
+        <button
+          id="menu-btn"
+          class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-lg transition-colors"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="hamburger-line block w-5 h-0.5 bg-bg transition-all duration-300 origin-center"></span>
+          <span class="hamburger-line block w-5 h-0.5 bg-bg transition-all duration-300"></span>
+          <span class="hamburger-line block w-5 h-0.5 bg-bg transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div
+    id="mobile-menu"
+    class="lg:hidden hidden bg-white/98 backdrop-blur-md border-t border-line shadow-lg"
+    role="navigation"
+    aria-label="Menu mobile"
+  >
+    <nav class="max-w-7xl mx-auto px-5 py-6 flex flex-col gap-1">
+      {[
+        ['Especialidades', '#especialidades'],
+        ['Sobre', '#sobre'],
+        ['Depoimentos', '#depoimentos'],
+        ['FAQ', '#faq'],
+        ['Contato', '#contato'],
+      ].map(([label, href]) => (
+        <a
+          href={href}
+          class="mobile-link text-text hover:text-lilac font-medium py-3 border-b border-line last:border-0 transition-colors"
+        >
+          {label}
+        </a>
+      ))}
+      <a
+        href={`https://wa.me/${siteConfig.whatsapp}?text=${waMensagem}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 flex items-center justify-center gap-2 bg-lilac text-white font-semibold py-3 rounded-full text-sm transition-colors hover:bg-lilac-dark"
+      >
+        Agendar pelo WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const name = document.getElementById('header-name')!;
+  const crm = document.getElementById('header-crm')!;
+  const navLinks = document.querySelectorAll<HTMLElement>('.nav-link');
+  const hamburgerLines = document.querySelectorAll<HTMLElement>('.hamburger-line');
+
+  function onScroll() {
+    const scrolled = window.scrollY > 60;
+    header.style.background = scrolled ? 'rgba(253,251,255,0.97)' : 'transparent';
+    header.style.boxShadow = scrolled ? '0 1px 20px rgba(139,107,168,0.08)' : 'none';
+    name.style.color = scrolled ? '#1E1B2E' : '';
+    name.style.removeProperty(scrolled ? '' : 'color');
+    crm.style.color = scrolled ? '#7A7090' : '';
+    navLinks.forEach(l => {
+      l.style.color = scrolled ? '#1E1B2E' : '';
+    });
+    hamburgerLines.forEach(l => {
+      l.style.background = scrolled ? '#1E1B2E' : '';
+    });
+    if (!scrolled) {
+      name.className = name.className.replace(/text-\S+/g, '') + ' text-bg font-display text-lg sm:text-xl font-semibold leading-tight transition-colors duration-300';
+      crm.style.color = 'rgba(253,251,255,0.6)';
+      navLinks.forEach(l => l.style.color = 'rgba(253,251,255,0.8)');
+      hamburgerLines.forEach(l => l.style.background = 'white');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+  let open = false;
+
+  menuBtn.addEventListener('click', () => {
+    open = !open;
+    mobileMenu.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      open = false;
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

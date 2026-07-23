@@ -1,0 +1,67 @@
+---
+import { siteConfig } from '../config';
+
+const iconMap: Record<string, string> = {
+  skin:     `<path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>`,
+  lens:     `<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>`,
+  sparkle:  `<path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>`,
+  glow:     `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`,
+  hair:     `<path d="M17 21c0-4.418-2.239-8-5-8s-5 3.582-5 8"/><path d="M7 21V8c0-2.761 2.239-5 5-5s5 2.239 5 5v13"/><path d="M12 3v10"/>`,
+  scissors: `<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>`,
+};
+---
+
+<section id="especialidades" class="py-16 sm:py-20 lg:py-28 bg-bg" aria-labelledby="especialidades-titulo">
+  <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+    <!-- Cabeçalho -->
+    <div class="max-w-2xl mb-10 sm:mb-16">
+      <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Especialidades</p>
+      <h2
+        id="especialidades-titulo"
+        class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-4"
+      >
+        Cuidados personalizados<br class="hidden sm:block" />
+        <em class="not-italic text-lilac">para cada pele</em>
+      </h2>
+      <p class="hidden sm:block text-muted text-base leading-relaxed">
+        Cada tratamento é desenvolvido de acordo com seu tipo de pele, histórico clínico e objetivos. Sem protocolos genéricos.
+      </p>
+    </div>
+
+    <!-- Grid de cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      {siteConfig.servicos.map((s, i) => (
+        <article class={`group bg-white rounded-2xl border border-line p-5 sm:p-7 hover:border-lilac/40 hover:shadow-lg hover:shadow-lilac/5 transition-all duration-300 cursor-default${i === 5 ? ' hidden sm:block' : ''}`}>
+          <div class="w-12 h-12 rounded-xl bg-lilac-pale border border-lilac/20 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-lilac group-hover:border-lilac transition-colors duration-300">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#8B6BA8"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="group-hover:stroke-white transition-colors duration-300"
+              aria-hidden="true"
+              set:html={iconMap[s.icone] ?? iconMap['sparkle']}
+            />
+          </div>
+          <h3 class="font-display text-lg font-semibold text-text mb-2 group-hover:text-lilac transition-colors duration-300">
+            {s.titulo}
+          </h3>
+          <p class="text-muted text-sm leading-relaxed">{s.descricao}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Link ver mais mobile -->
+    <div class="sm:hidden mt-6 text-center">
+      <a href="#contato" class="text-lilac text-sm font-medium underline underline-offset-4">
+        Ver todos os tratamentos
+      </a>
+    </div>
+  </div>
+</section>

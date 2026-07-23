@@ -1,0 +1,83 @@
+---
+import { siteConfig } from '../config';
+
+const jsonLdReviews = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: siteConfig.nome,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5',
+    reviewCount: String(siteConfig.depoimentos.length),
+    bestRating: '5',
+    worstRating: '1',
+  },
+  review: siteConfig.depoimentos.map((d) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: d.nome },
+    reviewRating: { '@type': 'Rating', ratingValue: String(d.estrelas), bestRating: '5' },
+    reviewBody: d.texto,
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLdReviews)} />
+
+<section id="depoimentos" class="py-16 sm:py-20 lg:py-28 bg-white" aria-labelledby="depoimentos-titulo">
+  <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+    <!-- Cabeçalho -->
+    <div class="max-w-2xl mb-10 sm:mb-16 lg:mb-20">
+      <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Depoimentos</p>
+      <h2
+        id="depoimentos-titulo"
+        class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-3"
+      >
+        Histórias que nos<br class="hidden sm:block" />
+        <em class="not-italic text-lilac">inspiram todo dia</em>
+      </h2>
+      <p class="hidden sm:block text-muted text-base">Resultados reais de pacientes que confiaram em nós.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {siteConfig.depoimentos.map((dep, i) => (
+        <blockquote class={`bg-bg border border-line rounded-2xl p-5 sm:p-8 flex flex-col gap-4 hover:border-lilac/30 hover:shadow-md hover:shadow-lilac/5 transition-all duration-300${i === 2 ? ' hidden sm:flex' : ''}`}>
+          <!-- Aspas decorativas -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="#8B6BA8" opacity="0.15" aria-hidden="true">
+            <path d="M10 8C6.686 8 4 10.686 4 14v10h10V14H7c0-1.657 1.343-3 3-3V8zm18 0c-3.314 0-6 2.686-6 6v10h10V14h-7c0-1.657 1.343-3 3-3V8z"/>
+          </svg>
+
+          <!-- Estrelas -->
+          <div class="flex gap-1" aria-label={`${dep.estrelas} de 5 estrelas`}>
+            {Array.from({ length: dep.estrelas }).map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#8B6BA8" stroke="#8B6BA8" stroke-width="1" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Texto -->
+          <p class="text-muted text-sm leading-relaxed flex-1 italic">
+            &ldquo;{dep.texto}&rdquo;
+          </p>
+
+          <!-- Autor -->
+          <footer class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-lilac-pale border border-lilac/20 flex items-center justify-center">
+              <span class="text-lilac font-display font-bold text-sm">{dep.nome.charAt(0)}</span>
+            </div>
+            <div>
+              <cite class="text-text text-sm font-semibold not-italic">{dep.nome}</cite>
+              <p class="text-muted text-xs">Paciente</p>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+    <p class="mt-8 text-center text-muted text-xs">
+      * Nomes abreviados para preservar a privacidade das pacientes.
+    </p>
+  </div>
+</section>

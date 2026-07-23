@@ -1,0 +1,51 @@
+---
+---
+
+<div
+  id="cookie-banner"
+  class="fixed bottom-0 left-0 right-0 z-[60] bg-navy border-t border-white/10 px-5 py-4 sm:py-5 hidden"
+  role="dialog"
+  aria-modal="false"
+  aria-label="Aviso de cookies"
+>
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+    <p class="text-white/70 text-xs sm:text-sm leading-relaxed flex-1">
+      Utilizamos cookies para melhorar sua experiência, conforme a{' '}
+      <abbr title="Lei Geral de Proteção de Dados">LGPD</abbr>. Veja nossa{' '}
+      <a href="/politica-de-privacidade" class="text-[#C9B8E8] underline underline-offset-2 hover:text-white transition-colors">
+        Política de Privacidade
+      </a>.
+    </p>
+    <div class="flex items-center gap-3 shrink-0">
+      <button id="cookie-recusar" class="text-white/50 hover:text-white text-xs sm:text-sm transition-colors px-3 py-2">
+        Recusar
+      </button>
+      <button
+        id="cookie-aceitar"
+        class="bg-lilac hover:bg-lilac-dark text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full transition-colors duration-200"
+      >
+        Aceitar cookies
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const btnAceitar = document.getElementById('cookie-aceitar');
+  const btnRecusar = document.getElementById('cookie-recusar');
+
+  if (banner) {
+    if (!localStorage.getItem('cookie-consent')) {
+      setTimeout(() => banner.classList.remove('hidden'), 800);
+    }
+    btnAceitar?.addEventListener('click', () => {
+      localStorage.setItem('cookie-consent', 'accepted');
+      banner.classList.add('hidden');
+    });
+    btnRecusar?.addEventListener('click', () => {
+      localStorage.setItem('cookie-consent', 'rejected');
+      banner.classList.add('hidden');
+    });
+  }
+</script>

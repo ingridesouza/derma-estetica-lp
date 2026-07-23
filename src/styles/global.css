@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg:         #FDFBFF;
+  --color-card:       #F3EEFF;
+  --color-card-soft:  #FAF7FF;
+  --color-line:       #E8E0F0;
+  --color-lilac:      #8B6BA8;
+  --color-lilac-dark: #6D4F8A;
+  --color-lilac-pale: #F3EEFF;
+  --color-rose:       #C9907A;
+  --color-navy:       #1E1B2E;
+  --color-text:       #1E1B2E;
+  --color-muted:      #7A7090;
+  --font-display:     'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans:        'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  min-width: 0;
+  width: 100%;
+  background-color: #FDFBFF;
+  color: #1E1B2E;
+}
+
+section, main, article, header, footer { max-width: 100%; }
+.flex > * { min-width: 0; }
+img, svg { max-width: 100%; }
+
+/* Decoração orgânica — blob suave */
+.blob {
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+}
