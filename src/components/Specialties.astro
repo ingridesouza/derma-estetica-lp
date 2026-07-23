@@ -28,9 +28,6 @@ const [featured, ...rest] = siteConfig.servicos;
           <em class="not-italic text-lilac italic">para você</em>
         </h2>
       </div>
-      <p class="hidden lg:block text-muted text-sm leading-relaxed max-w-xs text-right" data-reveal="right">
-        Cada tratamento é desenvolvido à medida do seu tipo de pele e seus objetivos.
-      </p>
     </div>
 
     <!-- Card destaque (primeiro serviço) -->
@@ -47,7 +44,6 @@ const [featured, ...rest] = siteConfig.servicos;
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconMap[featured.icone] ?? iconMap['sparkle']} />
         </div>
         <div class="flex-1">
-          <div class="inline-block text-xs bg-white/15 text-white/80 px-3 py-1 rounded-full mb-2 tracking-wide">Especialidade em destaque</div>
           <h3 class="font-display text-2xl sm:text-3xl font-semibold text-white mb-2">{featured.titulo}</h3>
           <p class="text-white/70 text-sm sm:text-base leading-relaxed max-w-2xl">{featured.descricao}</p>
         </div>

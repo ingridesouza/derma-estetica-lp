@@ -47,11 +47,8 @@ const competencias = [
           {siteConfig.nomeCompleto}
         </h2>
 
-        <p class="text-muted text-base leading-relaxed mb-4">
-          Com mais de <strong class="text-text">{siteConfig.anosExperiencia} anos de experiência</strong> em {siteConfig.subespecialidade}, a {siteConfig.nome} acredita que cada pele tem uma história única — e merece um cuidado à sua medida.
-        </p>
-        <p class="hidden sm:block text-muted text-base leading-relaxed mb-8">
-          Sua abordagem combina diagnóstico clínico rigoroso com escuta ativa e empatia, garantindo que cada paciente se sinta acolhida e segura durante todo o tratamento.
+        <p class="text-muted text-base leading-relaxed mb-8">
+          Com mais de <strong class="text-text">{siteConfig.anosExperiencia} anos de experiência</strong> em {siteConfig.subespecialidade}, combina diagnóstico clínico rigoroso com escuta ativa — do primeiro contato ao acompanhamento do tratamento.
         </p>
 
         <!-- Formação -->
@@ -69,15 +66,6 @@ const competencias = [
           </ul>
         </div>
 
-        <!-- Áreas (oculto mobile) -->
-        <div class="hidden sm:block">
-          <h3 class="text-text font-semibold text-xs uppercase tracking-wider mb-4">Áreas de Atuação</h3>
-          <div class="flex flex-wrap gap-2">
-            {competencias.map((c) => (
-              <span class="text-xs bg-lilac-pale border border-lilac/20 text-lilac px-3 py-1.5 rounded-full">{c}</span>
-            ))}
-          </div>
-        </div>
       </div>
 
       <!-- Foto (agora à direita) -->
@@ -114,7 +102,6 @@ const competencias = [
 
             <!-- Badge CRM -->
             <div class="absolute -bottom-5 -left-5 sm:-left-8 bg-white border border-line rounded-2xl px-4 py-3 shadow-xl text-center">
-              <p class="text-xs text-muted uppercase tracking-wider mb-0.5">Inscrita</p>
               <p class="font-display text-sm font-bold text-text">{siteConfig.crm}</p>
             </div>
 
