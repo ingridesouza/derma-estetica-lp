@@ -100,5 +100,40 @@ const jsonLdPerson = {
   </head>
   <body class="bg-bg text-text font-sans antialiased">
     <slot />
+
+    <script>
+      // ── Scroll reveal ──
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const el = e.target as HTMLElement;
+            const delay = el.dataset.delay ? Number(el.dataset.delay) : 0;
+            setTimeout(() => el.classList.add('is-visible'), delay);
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // ── Stagger children ──
+      document.querySelectorAll('[data-stagger]').forEach((container) => {
+        container.querySelectorAll('[data-stagger-item]').forEach((item, i) => {
+          (item as HTMLElement).dataset.delay = String(i * 90);
+        });
+      });
+
+      // ── Magnetic buttons ──
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        const el = btn as HTMLElement;
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = ((e as MouseEvent).clientX - rect.left - rect.width / 2) * 0.25;
+          const y = ((e as MouseEvent).clientY - rect.top - rect.height / 2) * 0.25;
+          el.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+      });
+    </script>
   </body>
 </html>

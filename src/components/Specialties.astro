@@ -9,59 +9,87 @@ const iconMap: Record<string, string> = {
   hair:     `<path d="M17 21c0-4.418-2.239-8-5-8s-5 3.582-5 8"/><path d="M7 21V8c0-2.761 2.239-5 5-5s5 2.239 5 5v13"/><path d="M12 3v10"/>`,
   scissors: `<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>`,
 };
+
+const [featured, ...rest] = siteConfig.servicos;
 ---
 
-<section id="especialidades" class="py-16 sm:py-20 lg:py-28 bg-bg" aria-labelledby="especialidades-titulo">
+<section id="especialidades" class="py-16 sm:py-20 lg:py-28 bg-bg overflow-hidden" aria-labelledby="especialidades-titulo">
   <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
 
     <!-- Cabeçalho -->
-    <div class="max-w-2xl mb-10 sm:mb-16">
-      <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Especialidades</p>
-      <h2
-        id="especialidades-titulo"
-        class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-4"
-      >
-        Cuidados personalizados<br class="hidden sm:block" />
-        <em class="not-italic text-lilac">para cada pele</em>
-      </h2>
-      <p class="hidden sm:block text-muted text-base leading-relaxed">
-        Cada tratamento é desenvolvido de acordo com seu tipo de pele, histórico clínico e objetivos. Sem protocolos genéricos.
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-10 sm:mb-14">
+      <div data-reveal>
+        <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-3 font-semibold">Especialidades</p>
+        <h2
+          id="especialidades-titulo"
+          class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight"
+        >
+          Cuidados feitos<br />
+          <em class="not-italic text-lilac italic">para você</em>
+        </h2>
+      </div>
+      <p class="hidden lg:block text-muted text-sm leading-relaxed max-w-xs text-right" data-reveal="right">
+        Cada tratamento é desenvolvido à medida do seu tipo de pele e seus objetivos.
       </p>
     </div>
 
-    <!-- Grid de cards -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-      {siteConfig.servicos.map((s, i) => (
-        <article class={`group bg-white rounded-2xl border border-line p-5 sm:p-7 hover:border-lilac/40 hover:shadow-lg hover:shadow-lilac/5 transition-all duration-300 cursor-default${i === 5 ? ' hidden sm:block' : ''}`}>
-          <div class="w-12 h-12 rounded-xl bg-lilac-pale border border-lilac/20 flex items-center justify-center mb-4 sm:mb-5 group-hover:bg-lilac group-hover:border-lilac transition-colors duration-300">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#8B6BA8"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="group-hover:stroke-white transition-colors duration-300"
-              aria-hidden="true"
-              set:html={iconMap[s.icone] ?? iconMap['sparkle']}
-            />
+    <!-- Card destaque (primeiro serviço) -->
+    <div
+      class="tilt-card relative bg-gradient-to-br from-lilac to-lilac-dark rounded-2xl p-7 sm:p-10 mb-5 overflow-hidden cursor-default group"
+      data-reveal
+    >
+      <!-- Blob decorativo interno -->
+      <div class="absolute top-[-20%] right-[-5%] w-64 h-64 bg-white/5 blob pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-[-30%] left-[40%] w-48 h-48 bg-white/5 blob pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative flex flex-col sm:flex-row sm:items-center gap-6">
+        <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconMap[featured.icone] ?? iconMap['sparkle']} />
+        </div>
+        <div class="flex-1">
+          <div class="inline-block text-xs bg-white/15 text-white/80 px-3 py-1 rounded-full mb-2 tracking-wide">Especialidade em destaque</div>
+          <h3 class="font-display text-2xl sm:text-3xl font-semibold text-white mb-2">{featured.titulo}</h3>
+          <p class="text-white/70 text-sm sm:text-base leading-relaxed max-w-2xl">{featured.descricao}</p>
+        </div>
+        <a href="#contato" class="shrink-0 inline-flex items-center gap-2 bg-white text-lilac-dark font-semibold px-5 py-2.5 rounded-full text-sm transition-all duration-200 hover:shadow-lg hover:scale-105">
+          Agendar
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Grid dos demais serviços -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" data-stagger>
+      {rest.map((s, i) => (
+        <article
+          class="tilt-card group bg-white rounded-2xl border border-line p-5 sm:p-6 hover:border-lilac/40 hover:shadow-xl hover:shadow-lilac/6 transition-all duration-300 cursor-default"
+          data-stagger-item
+          data-reveal
+        >
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-lilac-pale border border-lilac/20 flex items-center justify-center shrink-0 group-hover:bg-lilac group-hover:border-lilac transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-white transition-colors duration-300" aria-hidden="true" set:html={iconMap[s.icone] ?? iconMap['sparkle']} />
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-semibold text-text mb-1.5 group-hover:text-lilac transition-colors duration-300">{s.titulo}</h3>
+              <p class="text-muted text-sm leading-relaxed">{s.descricao}</p>
+            </div>
           </div>
-          <h3 class="font-display text-lg font-semibold text-text mb-2 group-hover:text-lilac transition-colors duration-300">
-            {s.titulo}
-          </h3>
-          <p class="text-muted text-sm leading-relaxed">{s.descricao}</p>
         </article>
       ))}
     </div>
-
-    <!-- Link ver mais mobile -->
-    <div class="sm:hidden mt-6 text-center">
-      <a href="#contato" class="text-lilac text-sm font-medium underline underline-offset-4">
-        Ver todos os tratamentos
-      </a>
-    </div>
   </div>
 </section>
+
+<script>
+  // Tilt suave nos cards
+  document.querySelectorAll<HTMLElement>('.tilt-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e as MouseEvent).clientX - rect.left) / rect.width - 0.5;
+      const y = ((e as MouseEvent).clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(600px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+</script>

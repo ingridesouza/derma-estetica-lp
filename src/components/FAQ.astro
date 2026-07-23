@@ -14,64 +14,69 @@ const jsonLdFaq = {
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLdFaq)} />
 
-<section id="faq" class="py-16 sm:py-20 lg:py-28 bg-bg" aria-labelledby="faq-titulo">
+<section id="faq" class="py-16 sm:py-20 lg:py-28 bg-bg overflow-hidden" aria-labelledby="faq-titulo">
   <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-20">
 
-      <!-- Cabeçalho lateral -->
-      <div class="lg:sticky lg:top-28 lg:self-start">
-        <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Perguntas frequentes</p>
-        <h2
-          id="faq-titulo"
-          class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-6"
-        >
-          Suas dúvidas,<br />
-          <em class="not-italic text-lilac">respondidas</em>
-        </h2>
-        <p class="hidden sm:block text-muted text-sm leading-relaxed mb-6">
-          Não encontrou o que procura? Fale diretamente com nossa equipe.
-        </p>
-        <a
-          href="#contato"
-          class="hidden sm:inline-flex items-center gap-2 text-lilac text-sm hover:text-lilac-dark transition-colors font-medium"
-        >
-          Enviar minha dúvida
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
-      </div>
+    <!-- Cabeçalho centrado (diferente dos outros templates) -->
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16" data-reveal>
+      <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Perguntas frequentes</p>
+      <h2
+        id="faq-titulo"
+        class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-text leading-tight mb-4"
+      >
+        Suas dúvidas,<br />
+        <em class="not-italic text-lilac italic">respondidas</em>
+      </h2>
+      <p class="hidden sm:block text-muted text-sm leading-relaxed">
+        Não encontrou o que procura?
+        <a href="#contato" class="text-lilac underline underline-offset-4 hover:text-lilac-dark transition-colors">Fale diretamente com nossa equipe.</a>
+      </p>
+    </div>
 
-      <!-- Accordion -->
-      <div class="divide-y divide-line border-y border-line">
-        {siteConfig.faq.map((item, i) => (
-          <details class={`group${i >= 3 ? ' hidden sm:block' : ''}`}>
-            <summary class="flex items-center justify-between gap-4 py-5 sm:py-6 cursor-pointer list-none">
-              <span class="font-medium text-text text-base group-open:text-lilac transition-colors duration-200">
-                {item.pergunta}
-              </span>
+    <!-- Accordion em coluna única centralizada -->
+    <div class="max-w-3xl mx-auto divide-y divide-line border-y border-line">
+      {siteConfig.faq.map((item, i) => (
+        <details
+          class={`faq-item group${i >= 3 ? ' hidden sm:block' : ''}`}
+          data-reveal
+          data-delay={String(i * 70)}
+        >
+          <summary class="flex items-center justify-between gap-4 py-5 sm:py-6 cursor-pointer list-none select-none">
+            <span class="font-medium text-text text-base group-open:text-lilac transition-colors duration-200 pr-2">
+              {item.pergunta}
+            </span>
+            <div class="shrink-0 w-7 h-7 rounded-full border border-line group-open:border-lilac group-open:bg-lilac flex items-center justify-center transition-all duration-300">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="2.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="shrink-0 text-muted group-open:text-lilac group-open:rotate-45 transition-all duration-300"
+                class="text-muted group-open:text-white group-open:rotate-45 transition-all duration-300"
                 aria-hidden="true"
               >
                 <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
               </svg>
-            </summary>
-            <div class="pb-5 sm:pb-6">
-              <p class="text-muted text-sm leading-relaxed">{item.resposta}</p>
             </div>
-          </details>
-        ))}
-      </div>
+          </summary>
+          <div class="faq-answer overflow-hidden">
+            <p class="text-muted text-sm leading-relaxed pb-5 sm:pb-6 pr-10">{item.resposta}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <!-- CTA centralizado abaixo -->
+    <div class="text-center mt-10 sm:mt-12" data-reveal>
+      <p class="text-muted text-sm mb-4">Ainda tem dúvidas?</p>
+      <a href="#contato" class="magnetic inline-flex items-center gap-2 bg-lilac hover:bg-lilac-dark text-white font-semibold px-7 py-3 rounded-full text-sm transition-colors duration-200">
+        Falar com a equipe
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
     </div>
   </div>
 </section>

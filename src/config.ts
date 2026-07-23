@@ -5,7 +5,7 @@ export const siteConfig = {
   crm: "CRM/SP 789.012",
   especialidade: "Dermatologista",
   subespecialidade: "Dermatologia Clínica e Estética",
-  foto: "/foto-medica.jpg", // proporção 3:4 recomendada
+  foto: "/sofia_frontal.avif", // proporção 3:4 recomendada
   ogImage: "",              // imagem 1200×630px para redes sociais — se vazio, usa a foto acima
 
   // Clínica

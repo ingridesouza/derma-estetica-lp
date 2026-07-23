@@ -19,51 +19,25 @@ const competencias = [
 ];
 ---
 
-<section id="sobre" class="py-16 sm:py-20 lg:py-28 bg-white" aria-labelledby="sobre-titulo">
+<section id="sobre" class="py-16 sm:py-20 lg:py-28 bg-white overflow-hidden" aria-labelledby="sobre-titulo">
   <div class="w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
 
-      <!-- Foto com decoração -->
-      <div class="relative flex justify-center lg:justify-start">
-        <!-- Blob decorativo atrás -->
-        <div class="absolute inset-0 flex items-center justify-center lg:justify-start" aria-hidden="true">
-          <div class="w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] bg-lilac-pale blob"></div>
-        </div>
+    <!-- Citação em destaque -->
+    <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-20" data-reveal="fade">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="#8B6BA8" opacity="0.2" class="mx-auto mb-4" aria-hidden="true">
+        <path d="M12 8C7.582 8 4 11.582 4 16v14h14V16H8c0-2.209 1.791-4 4-4V8zm22 0c-4.418 0-8 3.582-8 8v14h14V16h-8c0-2.209 1.791-4 4-4V8z"/>
+      </svg>
+      <p class="font-display text-xl sm:text-2xl lg:text-3xl italic text-text/80 leading-relaxed">
+        Cada pele tem uma história. Meu papel é ouvi-la com cuidado e devolver a ela o que é seu por direito: saúde e confiança.
+      </p>
+      <p class="mt-4 text-lilac text-sm font-medium">— {siteConfig.nome}</p>
+    </div>
 
-        <div class="relative">
-          <div
-            class="relative aspect-[3/4] w-[200px] sm:w-[280px] bg-card rounded-[1.5rem] overflow-hidden border border-line"
-            aria-label={`Fotografia de ${siteConfig.nomeCompleto}`}
-          >
-            {temFoto ? (
-              <img
-                src={siteConfig.foto}
-                alt={`${siteConfig.nomeCompleto} — ${siteConfig.especialidade}`}
-                width="280"
-                height="373"
-                loading="lazy"
-                class="w-full h-full object-cover object-top"
-              />
-            ) : (
-              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                </svg>
-                <p class="text-xs text-lilac/50 text-center px-4">Foto profissional (3:4)</p>
-              </div>
-            )}
-          </div>
+    <!-- Layout: conteúdo esquerda, foto direita (invertido) -->
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-          <!-- Badge CRM -->
-          <div class="absolute -bottom-4 -right-2 sm:-right-6 bg-white border border-line rounded-2xl px-4 py-3 shadow-lg text-center">
-            <p class="text-xs text-muted uppercase tracking-wider mb-0.5">Inscrita</p>
-            <p class="font-display text-sm font-bold text-text">{siteConfig.crm}</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Conteúdo -->
-      <div>
+      <!-- Conteúdo (agora à esquerda) -->
+      <div data-reveal="left">
         <p class="text-lilac text-xs tracking-[0.25em] uppercase mb-4 font-semibold">Sobre a médica</p>
 
         <h2
@@ -83,12 +57,12 @@ const competencias = [
         <!-- Formação -->
         <div class="mb-6">
           <h3 class="text-text font-semibold text-xs uppercase tracking-wider mb-4">Formação & Credenciais</h3>
-          <ul class="space-y-2.5">
-            {formacoes.map((f) => (
-              <li class="flex items-start gap-3 text-muted text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
+          <ul class="space-y-3">
+            {formacoes.map((f, i) => (
+              <li class="flex items-start gap-3 text-muted text-sm" data-reveal data-delay={String(i * 80)}>
+                <span class="w-5 h-5 rounded-full bg-lilac-pale border border-lilac/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
                 {f}
               </li>
             ))}
@@ -98,16 +72,58 @@ const competencias = [
         <!-- Áreas (oculto mobile) -->
         <div class="hidden sm:block">
           <h3 class="text-text font-semibold text-xs uppercase tracking-wider mb-4">Áreas de Atuação</h3>
-          <ul class="space-y-2.5">
+          <div class="flex flex-wrap gap-2">
             {competencias.map((c) => (
-              <li class="flex items-start gap-3 text-muted text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9907A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-                {c}
-              </li>
+              <span class="text-xs bg-lilac-pale border border-lilac/20 text-lilac px-3 py-1.5 rounded-full">{c}</span>
             ))}
-          </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foto (agora à direita) -->
+      <div class="flex justify-center lg:justify-end" data-reveal="right">
+        <div class="relative">
+          <!-- Blob atrás da foto -->
+          <div class="absolute inset-0 flex items-center justify-end" aria-hidden="true">
+            <div class="w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] bg-card blob translate-x-8 translate-y-6"></div>
+          </div>
+
+          <div class="relative">
+            <div
+              class="relative aspect-[3/4] w-[200px] sm:w-[280px] bg-card rounded-[2rem] overflow-hidden border border-line"
+              aria-label={`Fotografia de ${siteConfig.nomeCompleto}`}
+            >
+              {temFoto ? (
+                <img
+                  src={siteConfig.foto}
+                  alt={`${siteConfig.nomeCompleto} — ${siteConfig.especialidade}`}
+                  width="280"
+                  height="373"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top"
+                />
+              ) : (
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#8B6BA8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <p class="text-xs text-lilac/50 text-center px-4">Foto profissional (3:4)</p>
+                </div>
+              )}
+            </div>
+
+            <!-- Badge CRM -->
+            <div class="absolute -bottom-5 -left-5 sm:-left-8 bg-white border border-line rounded-2xl px-4 py-3 shadow-xl text-center">
+              <p class="text-xs text-muted uppercase tracking-wider mb-0.5">Inscrita</p>
+              <p class="font-display text-sm font-bold text-text">{siteConfig.crm}</p>
+            </div>
+
+            <!-- Badge pacientes -->
+            <div class="absolute top-6 -right-4 sm:-right-8 bg-lilac rounded-xl px-3 py-2 shadow-xl text-center">
+              <p class="text-white font-display text-lg font-bold">{siteConfig.pacientesAtendidos.toLocaleString('pt-BR')}+</p>
+              <p class="text-white/70 text-[10px] uppercase tracking-wide">pacientes</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

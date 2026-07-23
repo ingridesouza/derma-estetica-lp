@@ -11,14 +11,15 @@ const firstPart = words.slice(0, -2).join(' ');
 <section
   class="relative min-h-screen flex items-center overflow-hidden"
   aria-labelledby="hero-titulo"
+  id="hero-section"
 >
   <!-- Fundo gradiente lilás -->
-  <div class="absolute inset-0 bg-gradient-to-br from-[#6D4F8A] via-[#8B6BA8] to-[#A87DC8]" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-[#5A3D7A] via-[#8B6BA8] to-[#B08FCC]" aria-hidden="true"></div>
 
-  <!-- Blobs decorativos -->
-  <div class="absolute top-[-10%] right-[-5%] w-[45vw] h-[45vw] max-w-[500px] max-h-[500px] bg-white/5 blob" aria-hidden="true"></div>
-  <div class="absolute bottom-[-5%] left-[-8%] w-[35vw] h-[35vw] max-w-[400px] max-h-[400px] bg-white/5 blob" aria-hidden="true"></div>
-  <div class="absolute top-[30%] right-[10%] w-[20vw] h-[20vw] max-w-[220px] max-h-[220px] bg-[#C9907A]/20 blob hidden lg:block" aria-hidden="true"></div>
+  <!-- Blobs parallax -->
+  <div id="blob-1" class="pointer-events-none absolute top-[-12%] right-[-8%] w-[50vw] h-[50vw] max-w-[560px] max-h-[560px] bg-white/8 blob will-change-transform" aria-hidden="true"></div>
+  <div id="blob-2" class="pointer-events-none absolute bottom-[-8%] left-[-10%] w-[40vw] h-[40vw] max-w-[440px] max-h-[440px] bg-white/6 blob will-change-transform" aria-hidden="true"></div>
+  <div id="blob-3" class="pointer-events-none absolute top-[35%] right-[8%] w-[18vw] h-[18vw] max-w-[200px] max-h-[200px] bg-[#E8C4B8]/25 blob hidden lg:block will-change-transform" aria-hidden="true"></div>
 
   <!-- Conteúdo -->
   <div class="relative w-full mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-0 lg:min-h-screen lg:flex lg:items-center">
@@ -26,31 +27,30 @@ const firstPart = words.slice(0, -2).join(' ');
 
       <!-- Texto -->
       <div class="order-2 lg:order-1">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white/90 text-xs tracking-[0.2em] uppercase px-4 py-2 rounded-full mb-6 sm:mb-8 font-medium backdrop-blur-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#E8C4B8] inline-block"></span>
+        <div class="inline-flex items-center gap-2 bg-white/12 border border-white/20 text-white/85 text-xs tracking-[0.2em] uppercase px-4 py-2 rounded-full mb-7 font-medium backdrop-blur-sm" data-reveal data-delay="100">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E8C4B8] inline-block animate-pulse"></span>
           {siteConfig.crm} — {siteConfig.especialidade}
         </div>
 
         <h1
           id="hero-titulo"
-          class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-white leading-[1.1] mb-6 sm:mb-8"
+          class="font-display text-[clamp(2.6rem,6vw,4.5rem)] font-semibold text-white leading-[1.08] mb-7"
+          data-reveal data-delay="200"
         >
           {firstPart}{' '}
-          <em class="not-italic text-[#E8C4B8]">{lastTwo}</em>
+          <em class="not-italic text-[#E8C4B8] italic">{lastTwo}</em>
         </h1>
 
-        <p class="text-white/75 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-lg line-clamp-3 sm:line-clamp-none">
+        <p class="text-white/70 text-base sm:text-lg leading-relaxed mb-9 max-w-lg line-clamp-3 sm:line-clamp-none" data-reveal data-delay="300">
           {siteConfig.subheadline}
         </p>
 
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4" data-reveal data-delay="400">
           <a
             href={`https://wa.me/${siteConfig.whatsapp}?text=${waMensagem}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 bg-white text-lilac-dark hover:bg-[#F3EEFF] font-semibold px-7 py-4 rounded-full text-sm transition-colors duration-200 shadow-lg"
+            class="magnetic inline-flex items-center justify-center gap-2 bg-white text-lilac-dark hover:bg-[#F3EEFF] font-semibold px-8 py-4 rounded-full text-sm transition-colors duration-200 shadow-xl"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
@@ -60,75 +60,86 @@ const firstPart = words.slice(0, -2).join(' ');
           </a>
           <a
             href="#sobre"
-            class="inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:bg-white/10 font-medium px-7 py-4 rounded-full text-sm transition-colors duration-200"
+            class="magnetic inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:bg-white/10 font-medium px-8 py-4 rounded-full text-sm transition-colors duration-200"
           >
             Conheça a Dra. Sofia
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
 
-        <!-- Mini trust -->
-        <div class="mt-8 sm:mt-10 flex flex-wrap gap-4 sm:gap-6 text-white/60 text-xs">
-          <span class="flex items-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            {siteConfig.anosExperiencia}+ anos de experiência
-          </span>
-          <span class="flex items-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            {siteConfig.pacientesAtendidos.toLocaleString('pt-BR')}+ pacientes
-          </span>
-          <span class="flex items-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            {siteConfig.convenios.length} convênios aceitos
-          </span>
+        <div class="mt-9 flex flex-wrap gap-5 text-white/55 text-xs" data-reveal data-delay="500">
+          <span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{siteConfig.anosExperiencia}+ anos de experiência</span>
+          <span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{siteConfig.pacientesAtendidos.toLocaleString('pt-BR')}+ pacientes</span>
+          <span class="flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{siteConfig.convenios.length} convênios aceitos</span>
         </div>
       </div>
 
       <!-- Foto -->
-      <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+      <div class="order-1 lg:order-2 flex justify-center lg:justify-end" data-reveal="right" data-delay="150">
         <div class="relative">
-          <!-- Anel decorativo -->
-          <div class="absolute -inset-3 sm:-inset-4 rounded-[2rem] border border-white/20" aria-hidden="true"></div>
-          <div class="absolute -inset-6 sm:-inset-8 rounded-[2.5rem] border border-white/10" aria-hidden="true"></div>
+          <div class="absolute -inset-3 sm:-inset-5 rounded-[2rem] border border-white/15" aria-hidden="true"></div>
+          <div class="absolute -inset-7 sm:-inset-10 rounded-[2.5rem] border border-white/8" aria-hidden="true"></div>
 
           <div
-            class="relative h-[240px] w-[180px] sm:h-[340px] sm:w-[255px] lg:h-[480px] lg:w-[360px] bg-white/10 rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden border border-white/20 backdrop-blur-sm"
+            class="relative h-[240px] w-[180px] sm:h-[360px] sm:w-[270px] lg:h-[500px] lg:w-[375px] bg-white/10 rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden border border-white/20 backdrop-blur-sm"
             aria-label={`Fotografia de ${siteConfig.nomeCompleto}`}
           >
             {temFoto ? (
               <img
                 src={siteConfig.foto}
                 alt={`${siteConfig.nomeCompleto} — ${siteConfig.especialidade}`}
-                width="360"
-                height="480"
+                width="375"
+                height="500"
                 loading="eager"
                 fetchpriority="high"
                 class="w-full h-full object-cover object-top"
               />
             ) : (
               <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
                 </svg>
-                <p class="text-white/40 text-xs">Foto profissional (3:4)</p>
+                <p class="text-white/35 text-xs">Foto profissional (3:4)</p>
               </div>
             )}
           </div>
 
-          <!-- Badge flutuante -->
-          <div class="absolute -bottom-4 -left-4 sm:-left-6 bg-white rounded-2xl px-4 py-3 shadow-xl">
+          <div class="absolute -bottom-5 -left-4 sm:-left-8 bg-white rounded-2xl px-4 py-3 shadow-2xl">
             <p class="text-xs text-muted mb-0.5">Especialista em</p>
             <p class="font-display text-sm font-semibold text-text">{siteConfig.subespecialidade}</p>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- Wave bottom -->
   <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
-    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-10 sm:h-14 lg:h-16 fill-bg">
-      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"/>
+    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-10 sm:h-16 fill-bg">
+      <path d="M0,35 C240,70 480,0 720,35 C960,70 1200,0 1440,35 L1440,70 L0,70 Z"/>
     </svg>
   </div>
 </section>
+
+<script>
+  // Parallax de mouse nos blobs
+  const section = document.getElementById('hero-section');
+  const b1 = document.getElementById('blob-1');
+  const b2 = document.getElementById('blob-2');
+  const b3 = document.getElementById('blob-3');
+
+  if (section && b1 && b2) {
+    section.addEventListener('mousemove', (e) => {
+      const { innerWidth: w, innerHeight: h } = window;
+      const mx = ((e as MouseEvent).clientX / w - 0.5) * 2;
+      const my = ((e as MouseEvent).clientY / h - 0.5) * 2;
+      b1.style.transform = `translate(${mx * -18}px, ${my * -12}px)`;
+      b2.style.transform = `translate(${mx * 14}px, ${my * 10}px)`;
+      if (b3) b3.style.transform = `translate(${mx * 22}px, ${my * 16}px)`;
+    });
+    section.addEventListener('mouseleave', () => {
+      b1.style.transform = '';
+      b2.style.transform = '';
+      if (b3) b3.style.transform = '';
+    });
+  }
+</script>
